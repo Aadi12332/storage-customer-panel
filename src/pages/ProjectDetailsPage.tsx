@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { MoveLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,8 @@ import ProjectTimeline from "@/components/my_projects/ProjectTimeline";
 import ProjectFollowUps from "@/components/my_projects/ProjectFollowUps";
 import ProjectPayments from "@/components/my_projects/ProjectPayments";
 import TrackLeadsLifecycleModal from "@/components/my_projects/TrackLeadsLifecycleModal";
+import SuccessModal from "@/components/common_components/SuccessModal";
+import Modal from "@/components/common_components/Modal";
 
 const tabs = [
   "Basic info",
@@ -25,15 +27,39 @@ const tabs = [
 ];
 
 const ProjectDetailsPage = () => {
-  const { id } = useParams();
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+  const [modalTitle, setModalTitle] = useState("");
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Basic info");
   const [isTrackLifecycleOpen, setIsTrackLifecycleOpen] = useState(false);
-  console.log(id);
+  const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
+  const [cancelReason, setCancelReason] = useState("");
+  const [reasonError, setReasonError] = useState("");
+
+const handleCancelProject = () => {
+  if (!cancelReason.trim()) {
+    setReasonError("Please enter cancellation reason");
+    return;
+  }
+
+  setReasonError("");
+  setCancelReason("");
+  setIsCancelModalOpen(false);
+
+  setModalTitle("Project Cancelled Successfully");
+  setIsSuccessModalOpen(true);
+
+  console.log("Cancellation Reason:", cancelReason);
+
+  setTimeout(() => {
+    setIsSuccessModalOpen(false);
+    navigate("/my_projects");
+  }, 5000);
+};
+
   return (
     <div className="p-5 space-y-6">
-      {/* Header */}
-      <div className="flex items-start flex-wrap gap-4">
+      <div className="flex items-center flex-wrap justify-between gap-2">
         <Button
           onClick={() => navigate(-1)}
           className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white xl:px-4 xl:py-2 xl:text-sm text-xs flex items-center gap-2 rounded-md"
@@ -41,13 +67,100 @@ const ProjectDetailsPage = () => {
           <MoveLeft className="h-4 w-4" />
           Back
         </Button>
-        <TitleSubtitle
-          title="Project Details"
-          subtitle="Stay updated with your latest activities and alerts"
-        />
-      </div>
+        {activeTab === "Basic info" && (
+          <div className="flex items-center gap-3">
+            <Button onClick={()=>navigate("/project-drawings")} className="bg-[#78787833] hover:bg-[##787878] text-black xl:px-4 xl:py-2 xl:text-sm text-xs rounded-md">
+              Drawings & Images
+            </Button>
+            <Button
+              onClick={() => setIsCancelModalOpen(true)}
+              className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white xl:px-4 xl:py-2 xl:text-sm text-xs rounded-md"
+            >
+              Cancel Project
+            </Button>
+          </div>
+        )}
+        {activeTab === "Quotation" && (
+          <div className="flex items-center gap-3">
+            <Button className="bg-[#78787833] hover:bg-[##787878] text-black xl:px-4 xl:py-2 xl:text-sm text-xs rounded-md">
+              Reject
+            </Button>
+            <Button
+              onClick={() => {
+                setIsSuccessModalOpen(true);
+                setModalTitle("Approved Successfully");
+                setTimeout(() => {
+                  setIsSuccessModalOpen(false);
+                }, 5000);
+              }}
+              className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white xl:px-4 xl:py-2 xl:text-sm text-xs rounded-md"
+            >
+              Approve to proceed
+            </Button>
+          </div>
+        )}
 
-      {/* Tabs */}
+        <SuccessModal
+          isOpen={isSuccessModalOpen}
+          onClose={() => setIsSuccessModalOpen(false)}
+          title={modalTitle}
+        />
+
+        <Modal
+          isOpen={isCancelModalOpen}
+          onClose={() => {
+            setIsCancelModalOpen(false);
+            setCancelReason("");
+            setReasonError("");
+          }}
+          showHeader={false}
+          width="max-w-[520px]"
+          customPadding="p-0"
+        >
+          <div className="rounded-lg bg-white px-5 py-8">
+            <h2 className="text-center text-[32px] font-bold text-[#101828]">
+              Project Cancelation
+            </h2>
+
+            <div className="mt-10">
+              <label className="mb-4 block text-[18px] font-medium text-[#101828]">
+                Add Cancelation Reason
+              </label>
+
+              <textarea
+                value={cancelReason}
+                onChange={(e) => {
+                  setCancelReason(e.target.value);
+                  if (reasonError) setReasonError("");
+                }}
+                placeholder="Enter Reason"
+                rows={5}
+                className={`w-full resize-none rounded-lg border p-4 text-[16px] outline-none ${
+                  reasonError ? "border-red-500" : "border-[#D0D5DD]"
+                }`}
+              />
+
+              {reasonError && (
+                <p className="mt-2 text-sm text-red-500">{reasonError}</p>
+              )}
+            </div>
+
+            <div className="mt-10 flex justify-center">
+              <button
+                onClick={handleCancelProject}
+                className="h-[48px] w-full rounded-lg bg-[linear-gradient(90deg,#2563EB_0%,#4F46E5_100%)] text-base font-semibold text-white"
+              >
+                Cancel Project
+              </button>
+            </div>
+          </div>
+        </Modal>
+      </div>
+      <TitleSubtitle
+        title="Project Details"
+        subtitle="Stay updated with your latest activities and alerts"
+      />
+
       <div className="border-b border-gray-300 overflow-x-auto px-2 md:px-0">
         <div className="flex items-center justify-start md:gap-20 gap-12 min-w-max">
           {tabs.map((tab) => (
@@ -64,7 +177,7 @@ const ProjectDetailsPage = () => {
                 "pb-3 text-sm font-medium transition-all relative",
                 activeTab === tab
                   ? "text-[#2563EB]"
-                  : "text-gray-500 hover:text-gray-700"
+                  : "text-gray-500 hover:text-gray-700",
               )}
             >
               {tab}

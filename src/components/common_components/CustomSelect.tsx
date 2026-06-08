@@ -5,6 +5,7 @@ interface CustomSelectProps {
   placeholder: string;
   options: string[];
   value: string;
+  className?: string;
   onChange: (value: string) => void;
 }
 
@@ -13,6 +14,7 @@ export default function CustomSelect({
   options,
   value,
   onChange,
+  className,
 }: CustomSelectProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -41,7 +43,7 @@ export default function CustomSelect({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex h-[52px] w-full items-center justify-between rounded-xl border border-[#D0D5DD] bg-white px-4 text-sm text-[#101828]"
+        className={`flex ${className || "h-[52px]"} w-full items-center gap-3 justify-between rounded-lg border border-[#D0D5DD] bg-white px-4 text-sm text-[#101828]`}
       >
         <span
           className={
@@ -59,7 +61,7 @@ export default function CustomSelect({
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-full rounded-2xl border border-[#D0D5DD] bg-white py-2 shadow-lg">
+        <div className="absolute left-0 top-full z-50 mt-2 w-full rounded-lg border border-[#D0D5DD] bg-white overflow-hidden">
           {options.map((option) => (
             <button
               key={option}

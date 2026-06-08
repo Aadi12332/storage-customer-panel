@@ -8,6 +8,7 @@ import SettingsView from "./components/settings/SettingsView";
 import ProfileView from "./components/profile/ProfileView";
 import InvoicePreview from "./pages/InvoicePreview";
 import ScannedPage from "./components/delivery-schedule/ScannedPage";
+import ProjectDrawingPage from "./pages/ProjectDrawingPage";
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const MyProjectsPage = lazy(() => import("@/pages/MyProjectsPage"));
 const ProjectDetailsPage = lazy(() => import("@/pages/ProjectDetailsPage"));
@@ -44,6 +45,7 @@ export const adminRoutes: RouteObject[] = [
       },
       { path: "/my_projects", element: <MyProjectsPage /> },
       { path: "/my_projects/:id", element: <ProjectDetailsPage /> },
+      { path: "/project-drawings", element: <ProjectDrawingPage /> },
       { path: "/drawings", element: <ProjectDrawingsPage /> },
       { path: "/documents", element: <ProjectDocumentsPage /> },
       { path: "/payments", element: <PaymentsPage /> },

@@ -141,7 +141,7 @@ const ProjectsDrawingsList = () => {
               <h4 className="md:text-base text-sm font-semibold text-black">
                 Attachments & Drawings
               </h4>
-              <div className="flex flex-wrap gap-6 justify-between">
+              <div className="flex flex-wrap gap-5 justify-between">
                 {project.drawings.map((drawing) => (
                   <DrawingCard
                     key={drawing.id}

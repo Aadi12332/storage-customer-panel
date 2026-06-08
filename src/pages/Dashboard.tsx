@@ -10,8 +10,45 @@ import SalmonGrowthIcon from "../assets/icon/SalmonGrowthIcon.svg";
 import DashboardWidgets from "@/components/dashbord/DashboardWidgets";
 import Ship1 from "../assets/new-images/ship-1.svg";
 import Ship2 from "../assets/new-images/ship-2.svg";
-
 import { useState } from "react";
+
+const nextDeliveryData = {
+  title: "Primary Frame Steel",
+  description: "Main structural steel beams for warehouse frame",
+  deliveryId: "DEL-1001",
+  status: "scheduled",
+
+  deliveryInfo: {
+    date: "Wednesday, March 25, 2026",
+    trackingStatus: "Out for Delivery",
+    eta: "Arriving in 45 mins",
+    timeWindow: "08:00 - 12:00",
+    company: "FastFreight Logistics",
+    driver: "John Driver",
+    driverPhone: "(555) 999-8888",
+    estimatedWeight: "45,000 lbs",
+    equipment: ["5,000 lb Forklift required", "Crane needed"],
+  },
+
+  siteContact: {
+    name: "Warehouse Supervisor",
+    phone: "(555) 789-0123",
+    instructions: "Please coordinate with the loading dock before arrival.",
+    specialNotes: "Site requires proof of delivery and photo confirmation.",
+  },
+
+  logistics: {
+    company: "ABC Logistics",
+    driver: "John Doe",
+    phone: "(555) 123-4567",
+    communications: [
+      "Confirmation sent ✔",
+      "48hr reminder ✔",
+      "24hr reminder ✔",
+      "Reschedule notification ⚠️",
+    ],
+  },
+};
 
 import {
   Truck,
@@ -112,160 +149,56 @@ export const deliveryTrackingStats = [
 
 type TabType = "today" | "week" | "month";
 
-export const DashboardStatsByFilter = {
-  today: [
-    {
-      title: "Active Projects",
-      value: "12",
-      icon: (
-        <img
-          src={BlueAddUserIcon}
-          alt="total-maintenance"
-          className="md:size-6 size-5 p-1"
-        />
-      ),
-      color: "bg-[#1D51A4]",
-    },
-    {
-      title: "Projects Closed",
-      value: "42",
-      icon: (
-        <img
-          src={GreenCheckIcon}
-          alt="total-maintenance"
-          className="md:size-6 size-5 p-1"
-        />
-      ),
-      color: "bg-[#3AB449]",
-    },
-    {
-      title: "Drawings and Approvals",
-      value: "74",
-      icon: (
-        <img
-          src={YellowDollerIcon}
-          alt="due-maintenance"
-          className="md:size-7 size-5"
-        />
-      ),
-      color: "bg-[#EAB308]",
-    },
-    {
-      title: "Project Timeline",
-      value: "12 days",
-      icon: (
-        <img
-          src={SalmonGrowthIcon}
-          alt="under-maintenance"
-          className="md:size-7 size-5 p-1"
-        />
-      ),
-      color: "bg-[#FD8D5B]",
-    },
-  ],
-
-  week: [
-    {
-      title: "Active Projects",
-      value: "18",
-      icon: (
-        <img
-          src={BlueAddUserIcon}
-          alt="total-maintenance"
-          className="md:size-6 size-5 p-1"
-        />
-      ),
-      color: "bg-[#1D51A4]",
-    },
-    {
-      title: "Projects Closed",
-      value: "55",
-      icon: (
-        <img
-          src={GreenCheckIcon}
-          alt="total-maintenance"
-          className="md:size-6 size-5 p-1"
-        />
-      ),
-      color: "bg-[#3AB449]",
-    },
-    {
-      title: "Drawings and Approvals",
-      value: "120",
-      icon: (
-        <img
-          src={YellowDollerIcon}
-          alt="due-maintenance"
-          className="md:size-7 size-5"
-        />
-      ),
-      color: "bg-[#EAB308]",
-    },
-    {
-      title: "Project Timeline",
-      value: "20",
-      icon: (
-        <img
-          src={SalmonGrowthIcon}
-          alt="under-maintenance"
-          className="md:size-7 size-5 p-1"
-        />
-      ),
-      color: "bg-[#FD8D5B]",
-    },
-  ],
-
-  month: [
-    {
-      title: "Active Projects",
-      value: "35",
-      icon: (
-        <img
-          src={BlueAddUserIcon}
-          alt="total-maintenance"
-          className="md:size-6 size-5 p-1"
-        />
-      ),
-      color: "bg-[#1D51A4]",
-    },
-    {
-      title: "Projects Closed",
-      value: "140",
-      icon: (
-        <img
-          src={GreenCheckIcon}
-          alt="total-maintenance"
-          className="md:size-6 size-5 p-1"
-        />
-      ),
-      color: "bg-[#3AB449]",
-    },
-    {
-      title: "Drawings and Approvals",
-      value: "420",
-      icon: (
-        <img
-          src={YellowDollerIcon}
-          alt="due-maintenance"
-          className="md:size-7 size-5"
-        />
-      ),
-      color: "bg-[#EAB308]",
-    },
-    {
-      title: "Project Timeline",
-      value: "60",
-      icon: (
-        <img
-          src={SalmonGrowthIcon}
-          alt="under-maintenance"
-          className="md:size-7 size-5 p-1"
-        />
-      ),
-      color: "bg-[#FD8D5B]",
-    },
-  ],
-} as const;
+export const DashboardStats = [
+  {
+    title: "Active Projects",
+    value: "1",
+    icon: (
+      <img
+        src={BlueAddUserIcon}
+        alt="active-projects"
+        className="md:size-6 size-5 p-1"
+      />
+    ),
+    color: "bg-[#1D51A4]",
+  },
+  {
+    title: "Projects Closed",
+    value: "12",
+    icon: (
+      <img
+        src={GreenCheckIcon}
+        alt="projects-closed"
+        className="md:size-6 size-5 p-1"
+      />
+    ),
+    color: "bg-[#3AB449]",
+  },
+  {
+    title: "Drawings and Approvals",
+    value: "74",
+    icon: (
+      <img
+        src={YellowDollerIcon}
+        alt="drawings-approvals"
+        className="md:size-7 size-5"
+      />
+    ),
+    color: "bg-[#EAB308]",
+  },
+  {
+    title: "Project Timeline",
+    value: "5 days",
+    icon: (
+      <img
+        src={SalmonGrowthIcon}
+        alt="project-timeline"
+        className="md:size-7 size-5 p-1"
+      />
+    ),
+    color: "bg-[#FD8D5B]",
+  },
+];
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState<TabType>("today");
@@ -282,7 +215,7 @@ const Dashboard = () => {
       />
 
       <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-        {DashboardStatsByFilter[activeTab].map((stat, index) => (
+        {DashboardStats.map((stat, index) => (
           <StatCard
             key={index}
             title={stat.title}
@@ -364,7 +297,7 @@ const Dashboard = () => {
         })}
       </div>
 
-      <NextDeliveryCard />
+      <NextDeliveryCard data={nextDeliveryData} />
     </div>
   );
 };

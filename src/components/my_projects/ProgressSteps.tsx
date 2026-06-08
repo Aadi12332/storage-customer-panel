@@ -1,10 +1,9 @@
-import { cn } from "@/lib/utils";
-import CheckIcon from "../../assets/icon/CheckIcon.svg";
-import CheckCheckIcon from "../../assets/icon/CheckCheckIcon.svg";
+import { CalendarDays } from "lucide-react";
 
 export interface ProgressStep {
   id: number;
-  label: string;
+  title: string;
+  date?: string;
   status: string;
 }
 
@@ -13,83 +12,148 @@ export interface ProgressStepsProps {
   steps: ProgressStep[];
   currentStep: number;
   totalSteps: number;
-  bgColor?: string;
 }
+
 const ProgressSteps = ({
-  title = "Progress Steps",
+  title = "Progress Step",
   steps,
   currentStep,
   totalSteps,
-  bgColor = "[#F9FAFB]",
 }: ProgressStepsProps) => {
   return (
-    <div className="space-y-6">
-      {/* Title */}
-      <h3 className="text-black font-medium">{title}</h3>
+    <div className="rounded-lg border border-[#98A2B3] bg-white p-5">
+      <h2 className="mb-8 text-[20px] font-bold text-[#101828]">
+        {title}
+      </h2>
 
-      {/* Container */}
-      <div className={`bg-${bgColor} rounded-lg space-y-4`}>
-        <div className="space-y-6 md:p-6 p-4">
-          {steps.map((step) => (
+      <div className="mb-8 overflow-x-auto">
+  <div className="min-w-[900px]">
+    <div className="relative flex justify-between">
+      {steps.map((step, index) => (
+        <div
+          key={step.id}
+          className="relative flex flex-1 flex-col items-center"
+        >
+          {index < steps.length - 1 && (
             <div
-              key={step.id}
-              className="relative flex items-center justify-between"
-            >
-              <div className="flex items-center gap-4">
-                {/* Step circle */}
-                <div
-                  className={cn(
-                    "md:w-7 md:h-7 w-5 h-5 rounded-full flex items-center justify-center text-sm font-normal shrink-0",
-                    step.status === "completed" && "bg-[#3AB449] text-white",
-                    step.status === "current" && "bg-[#2563EB] text-white",
-                    step.status === "pending" && "bg-[#E2E8F0] text-gray-500"
-                  )}
-                >
-                  {step.status === "completed" ? (
-                    <img src={CheckIcon} alt="" className="w-3 h-3" />
-                  ) : (
-                    step.id
-                  )}
-                </div>
+              className={`absolute left-1/2 top-[12px] h-[4px] w-full
+              ${
+                index < currentStep - 1
+                  ? "bg-[#1D4ED8]"
+                  : "bg-[#E4E7EC]"
+              }`}
+            />
+          )}
 
-                {/* Labels */}
-                <div className="flex flex-col">
-                  <span
-                    className={cn(
-                      "md:text-md text-sm font-normal",
-                      step.status === "completed" && "text-[#3AB449]",
-                      step.status === "current" && "text-[#2563EB]",
-                      step.status === "pending" && "text-gray-500"
-                    )}
-                  >
-                    {step.label}
-                  </span>
+          <div
+            className={`relative z-10 flex h-7 w-7 items-center justify-center rounded-full text-sm font-semibold
+            ${
+              step.status === "completed"
+                ? "bg-[#3AB449] text-white"
+                : step.status === "current"
+                ? "bg-[#2563EB] text-white"
+                : "border border-[#D0D5DD] bg-white text-[#101828]"
+            }`}
+          >
+            {step.id}
+          </div>
 
-                  {step.status === "current" && (
-                    <span className="text-[#2563EB] text-xs font-normal">
-                      Current Step
-                    </span>
-                  )}
-                </div>
-              </div>
+          <div className="mt-2 text-center">
+            <p className="text-[12px] font-semibold leading-6 text-[#667085]">
+              {step.title}
+            </p>
 
-              {/* Completed icon */}
-              {step.status === "completed" && (
-                <img
-                  src={CheckCheckIcon}
-                  alt=""
-                  className="md:w-6 md:h-6 w-4 h-4 md:mr-10 mr-1"
-                />
-              )}
-            </div>
-          ))}
+            <p className="text-[12px] text-[#98A2B3]">
+              {step.date || "-"}
+            </p>
+
+            {step.status === "current" && (
+              <p className="text-[12px] text-[#98A2B3]">
+                Current Step
+              </p>
+            )}
+          </div>
         </div>
-        <hr className="border-gray-300" />
-        {/* Footer */}
-        <div className="md:p-4 p-2">
-          <p className="text-gray-500 sm:text-md text-sm">
-            Progress: Step {currentStep} of {totalSteps}
-          </p>
+      ))}
+    </div>
+  </div>
+</div>
+
+      <div className="rounded-lg bg-[#F9FAFB] p-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
+          <div>
+            <h3 className="text-[14px] font-bold text-[#101828]">
+              Progress ({currentStep} of {totalSteps})
+            </h3>
+
+            <p className="mt-3 text-[14px] text-[#667085]">
+              Current step: Payment Done
+            </p>
+          </div>
+
+          <div className="border-l border-[#D0D5DD] pl-6">
+            <div className="mb-5 flex gap-3">
+              <CalendarDays
+                size={24}
+                className="text-[#101828]"
+              />
+
+              <div>
+                <p className="text-[14px] font-medium text-[#101828]">
+                  Lead Generated
+                </p>
+
+                <p className="text-[14px] text-[#667085]">
+                  2024-10-10
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <CalendarDays
+                size={24}
+                className="text-[#101828]"
+              />
+
+              <div>
+                <p className="text-[14px] font-medium text-[#101828]">
+                  Payment Done
+                </p>
+
+                <p className="text-[14px] text-[#667085]">
+                  2024-10-10
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-l border-[#D0D5DD] pl-6">
+            <h3 className="mb-3 text-[14px] font-bold text-[#101828]">
+              Assigned Sales
+            </h3>
+
+            <p className="text-[14px] text-[#667085]">
+              Sarah Lee
+            </p>
+
+            <h3 className="mt-5 text-[14px] font-bold text-[#101828]">
+              Priority
+            </h3>
+
+            <span className="mt-2 inline-flex rounded-full bg-[#FEF3D7] px-2 py-1 text-xs text-[#D4A72C]">
+              Medium
+            </span>
+          </div>
+
+          <div className="border-l border-[#D0D5DD] pl-6">
+            <h3 className="mb-3 text-[14px] font-bold text-[#101828]">
+              Next Step
+            </h3>
+
+            <p className="text-[14px] leading-6 text-[#667085]">
+              After completion payment, the payment done step will complete
+            </p>
+          </div>
         </div>
       </div>
     </div>

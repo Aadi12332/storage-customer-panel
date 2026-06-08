@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { myProjectsData } from "@/data/text/MyProjectsData";
 import { PaginationComp } from "../common_components/PaginationComp";
 
+
 const ProjectsList = () => {
   const navigate = useNavigate();
 
@@ -12,7 +13,7 @@ const ProjectsList = () => {
       </div>
 
       <div className="overflow-x-auto">
-        <div className="min-w-[1200px] p-6">
+        <div className="min-w-275 p-6">
           {/* Table Header */}
           <div className="grid grid-cols-8 gap-4 px-6 mb-4 text-sm font-medium text-gray-500">
             <div className="col-span-1">Project Name</div>
@@ -31,7 +32,7 @@ const ProjectsList = () => {
               <div
                 key={index}
                 onClick={() => navigate(`/my_projects/${project.projectCode}`)}
-                className="grid grid-cols-8 gap-4 items-center p-6 border border-[#00000026] rounded-md hover:shadow-md transition-shadow bg-white cursor-pointer"
+                className="grid grid-cols-8 gap-2.5 items-center p-6 border border-[#00000026] rounded-md hover:shadow-md transition-shadow bg-white cursor-pointer"
               >
                 {/* Project Name */}
                 <div className="col-span-1">
