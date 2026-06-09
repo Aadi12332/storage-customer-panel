@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { MoveLeft,  Download,
   Eye,
   FileText, } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TitleSubtitle from "@/components/common_components/TitleSubtitle";
 import CustomSelect from "@/components/common_components/CustomSelect";
+import ViewDrawingModal from "@/components/drawings_and_documents/ViewDrawingModal";
+import { myProjectsData } from "@/data/text/MyProjectsData";
 
 const drawingFiles = [
   {
@@ -71,8 +73,24 @@ const buildingPhotos = [
 ];
 
 const ProjectDrawingPage = () => {
+    const location=useLocation();
+  const id=location?.pathname?.split("/")?.filter(Boolean)?.[1]
+
   const navigate = useNavigate();
   const [status, setStatus] = useState("");
+ const [selectedDrawing, setSelectedDrawing] = useState<any | null>(null);
+  const [selectedProjectInfo, setSelectedProjectInfo] =
+    useState<any | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+  const [modalTitle, setModalTitle] = useState("");
+ const onViewDrawing = (drawing: any) => {
+  const projectData=myProjectsData?.find((i)=>i.projectCode===id)
+    setSelectedDrawing(drawing);
+    setSelectedProjectInfo(projectData);
+    setIsModalOpen(true);
+  };
+  console.log(isModalOpen)
 
   return (
     <div className="p-5 space-y-6">
@@ -146,10 +164,11 @@ const ProjectDrawingPage = () => {
                     />
                   </button>
 
-                  <button>
+                  <button onClick={()=>onViewDrawing(file)}>
                     <Eye
                       size={16}
                       className="text-[#2563EB]"
+                      
                     />
                   </button>
                 </div>
@@ -203,7 +222,7 @@ const ProjectDrawingPage = () => {
                     />
                   </button>
 
-                  <button>
+                  <button onClick={()=>onViewDrawing(file)}>
                     <Eye
                       size={16}
                       className="text-[#2563EB]"
@@ -216,6 +235,17 @@ const ProjectDrawingPage = () => {
         </div>
       </div>
     </div>
+       <ViewDrawingModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            drawing={selectedDrawing}
+            projectInfo={selectedProjectInfo}
+            onSendMessage={() => {
+              setIsModalOpen(false);
+              setIsSuccessModalOpen(true);
+              setModalTitle("Comment Sent Successfully");
+            }}
+          />
     </div>
   );
 };

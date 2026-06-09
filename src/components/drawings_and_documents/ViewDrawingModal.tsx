@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { X, ArrowDown, Paperclip } from "lucide-react";
 import type { Drawing } from "@/data/ProjectDrawingsData";
 import DrawingPlanImg from "../../assets/DrawingPlanImg.svg";
@@ -26,6 +26,21 @@ const ViewDrawingModal: React.FC<ViewDrawingModalProps> = ({
   projectInfo,
   onSendMessage,
 }) => {
+    const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
+  const [cancelReason, setCancelReason] = useState("");
+  const [reasonError, setReasonError] = useState("");
+
+    const handleCancelProject = () => {
+  if (!cancelReason.trim()) {
+    setReasonError("Please enter revision");
+    return;
+  }
+
+  setReasonError("");
+  setCancelReason("");
+  setIsCancelModalOpen(false);
+};
+  
   if (!drawing || !projectInfo) return null;
 
   return (
@@ -45,7 +60,7 @@ const ViewDrawingModal: React.FC<ViewDrawingModalProps> = ({
                 {drawing.name}
               </h2>
               <p className="text-sm text-(-text-color-gray-2) font-normal">
-                {projectInfo.projectCode}
+                {projectInfo?.projectCode}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
@@ -60,7 +75,7 @@ const ViewDrawingModal: React.FC<ViewDrawingModalProps> = ({
                   Uploaded By:
                 </p>
                 <p className="text-sm font-normal text-black">
-                  {projectInfo.uploadedBy}
+                  {projectInfo?.uploadedBy}
                 </p>
               </div>
               <div>
@@ -68,7 +83,7 @@ const ViewDrawingModal: React.FC<ViewDrawingModalProps> = ({
                   Received on
                 </p>
                 <p className="text-sm font-normal text-black">
-                  {projectInfo.lastUpdate}
+                  {projectInfo?.lastUpdate}
                 </p>
               </div>
             </div>
@@ -121,7 +136,7 @@ const ViewDrawingModal: React.FC<ViewDrawingModalProps> = ({
                 </span>
               ) : (
                 <>
-                  <button onClick={onClose} className="px-5 py-1.5 bg-[#FF9409] text-white rounded-full text-sm font-medium shadow-sm shadow-orange-100">
+                  <button onClick={() => setIsCancelModalOpen(true)} className="px-5 py-1.5 bg-[#FF9409] text-white rounded-full text-sm font-medium shadow-sm shadow-orange-100">
                     Revision Required
                   </button>
                   <button onClick={onClose} className="px-5 py-1.5 bg-[#3AB449]  text-white rounded-full text-sm font-normal shadow-sm shadow-green-100">
@@ -132,7 +147,56 @@ const ViewDrawingModal: React.FC<ViewDrawingModalProps> = ({
             </div>
           </div>
 
-          {/* Comment box only for Pending Review */}
+            <Modal
+          isOpen={isCancelModalOpen}
+          onClose={() => {
+            setIsCancelModalOpen(false);
+            setCancelReason("");
+            setReasonError("");
+          }}
+          showHeader={false}
+          width="max-w-[520px]"
+          customPadding="p-0"
+        >
+          <div className="rounded-lg bg-white px-5 py-8">
+            <h2 className="text-center text-[32px] font-bold text-[#101828]">
+              Revision Needed
+            </h2>
+
+            <div className="mt-10">
+              <label className="mb-4 block text-[18px] font-medium text-[#101828]">
+                Please add what revision you want
+              </label>
+
+              <textarea
+                value={cancelReason}
+                onChange={(e) => {
+                  setCancelReason(e.target.value);
+                  if (reasonError) setReasonError("");
+                }}
+                placeholder="Write your revision"
+                rows={5}
+                className={`w-full resize-none rounded-lg border p-4 text-[16px] outline-none ${
+                  reasonError ? "border-red-500" : "border-[#D0D5DD]"
+                }`}
+              />
+
+              {reasonError && (
+                <p className="mt-2 text-sm text-red-500">{reasonError}</p>
+              )}
+            </div>
+
+            <div className="mt-10 flex justify-center">
+              <button
+                onClick={handleCancelProject}
+                className="h-[48px] w-full rounded-lg bg-[linear-gradient(90deg,#2563EB_0%,#4F46E5_100%)] text-base font-semibold text-white"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </Modal>
+
           {drawing.status === "Pending Review" && (
             <div className="mt-6 flex items-center gap-2 border border-gray-200 rounded-xl p-2 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
               <input

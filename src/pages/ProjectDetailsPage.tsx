@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { MoveLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { myProjectsData } from "@/data/text/MyProjectsData";
+
 import TitleSubtitle from "@/components/common_components/TitleSubtitle";
 import ProjectBasicInfo from "@/components/my_projects/ProjectBasicInfo";
 import ProjectOpenChat from "@/components/my_projects/ProjectOpenChat";
@@ -27,6 +29,8 @@ const tabs = [
 ];
 
 const ProjectDetailsPage = () => {
+  const location=useLocation();
+  const id=location?.pathname?.split("/")?.filter(Boolean)?.[1]
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
   const navigate = useNavigate();
@@ -35,7 +39,6 @@ const ProjectDetailsPage = () => {
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [reasonError, setReasonError] = useState("");
-
 const handleCancelProject = () => {
   if (!cancelReason.trim()) {
     setReasonError("Please enter cancellation reason");
@@ -69,7 +72,7 @@ const handleCancelProject = () => {
         </Button>
         {activeTab === "Basic info" && (
           <div className="flex items-center gap-3">
-            <Button onClick={()=>navigate("/project-drawings")} className="bg-[#78787833] hover:bg-[##787878] text-black xl:px-4 xl:py-2 xl:text-sm text-xs rounded-md">
+            <Button onClick={()=>navigate(`/project-drawings/${id}`)} className="bg-[#78787833] hover:bg-[##787878] text-black xl:px-4 xl:py-2 xl:text-sm text-xs rounded-md">
               Drawings & Images
             </Button>
             <Button
@@ -155,6 +158,7 @@ const handleCancelProject = () => {
             </div>
           </div>
         </Modal>
+        
       </div>
       <TitleSubtitle
         title="Project Details"

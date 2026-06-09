@@ -45,7 +45,7 @@ export const adminRoutes: RouteObject[] = [
       },
       { path: "/my_projects", element: <MyProjectsPage /> },
       { path: "/my_projects/:id", element: <ProjectDetailsPage /> },
-      { path: "/project-drawings", element: <ProjectDrawingPage /> },
+      { path: "/project-drawings/:id", element: <ProjectDrawingPage /> },
       { path: "/drawings", element: <ProjectDrawingsPage /> },
       { path: "/documents", element: <ProjectDocumentsPage /> },
       { path: "/payments", element: <PaymentsPage /> },
