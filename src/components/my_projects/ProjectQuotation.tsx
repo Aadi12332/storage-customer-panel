@@ -1,10 +1,6 @@
-import { mockQuotationData } from "@/data/mockData";
-import { useParams } from "react-router-dom";
 import quatationImg from "../../assets/new-images/quatation.pdf";
 
 const ProjectQuotation = () => {
-  const data = mockQuotationData;
-  const { id } = useParams();
 
   return (
     <div className="rounded-lg bg-white p-5">

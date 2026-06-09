@@ -9,12 +9,10 @@ import {
 import type { PaymentItem, PaymentHistoryItem } from "@/data/PaymentsData";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useNavigate } from "react-router-dom";
 import PaymentModal from "./PaymentModal";
 import { useState } from "react";
 
 const PaymentsPage = () => {
-  const navigate = useNavigate();
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const renderPaymentRow = (item: PaymentItem, color: string) => (
     <tr key={item.id} className="border-b border-gray-50 last:border-0">

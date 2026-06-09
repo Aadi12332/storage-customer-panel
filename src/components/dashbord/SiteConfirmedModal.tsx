@@ -2,7 +2,6 @@ import {
   Mail,
   Phone,
   User,
-  CheckSquare,
   Square,
   AlertTriangle,
   X,

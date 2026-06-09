@@ -4,7 +4,6 @@ import {
   Building2,
   Landmark,
   CalendarDays,
-  Circle,
   MapPin,
   CircleDollarSign,
 } from "lucide-react";

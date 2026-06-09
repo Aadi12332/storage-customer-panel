@@ -1,6 +1,6 @@
 import { useState } from "react";
 import MegaphoneIcon from "../../assets/new-images/megaphone.svg";
-import { Bell, DownloadIcon, File, FileIcon, UserPlus, X } from "lucide-react";
+import { Bell, DownloadIcon, FileIcon, UserPlus, X } from "lucide-react";
 
 type Props = {
   open: boolean;

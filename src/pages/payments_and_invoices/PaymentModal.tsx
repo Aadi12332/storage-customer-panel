@@ -1,4 +1,4 @@
-import { X, CreditCard, Check, CircleDollarSign } from "lucide-react";
+import { CreditCard, Check } from "lucide-react";
 import Modal from "@/components/common_components/Modal";
 import { useState } from "react";
 import PaymentPinModal from "./PaymentPinModal";

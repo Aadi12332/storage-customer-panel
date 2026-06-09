@@ -5,7 +5,6 @@ import {
   Package,
   Truck,
   ClipboardList,
-  Download,
   MoveLeft,
 } from "lucide-react";
 import SuccessModal from "../common_components/SuccessModal";

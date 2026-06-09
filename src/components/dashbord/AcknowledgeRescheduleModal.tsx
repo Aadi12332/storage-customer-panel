@@ -1,7 +1,6 @@
 import {
   AlertCircle,
   CalendarDays,
-  Clock3,
   X,
 } from "lucide-react";
 
