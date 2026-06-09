@@ -8,6 +8,7 @@ interface SuccessModalProps {
   onClose: () => void;
   title?: string;
   subTitle?: string;
+  subSubTitle?: string;
 }
 
 const SuccessModal: React.FC<SuccessModalProps> = ({
@@ -15,6 +16,7 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
   onClose,
   title = "Entry Added",
   subTitle,
+  subSubTitle
 }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} width="max-w-lg" showHeader={false}>
@@ -29,6 +31,9 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
             className="md:w-65 md:h-65 w-40 h-40"
           />
         </div>
+
+       {subSubTitle && <h2 className="text-sm text-gray-500 mb-6">{subSubTitle}</h2>}
+
 
         <Button
           onClick={onClose}

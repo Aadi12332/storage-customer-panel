@@ -133,13 +133,42 @@ const mockNotifications: Notification[] = [
 const NotificationsView = () => {
   const [activeFilter, setActiveFilter] = useState("All");
 
-  const filters = [
-    { label: "All", value: "All" },
-    { label: "Unread(3)", value: "Unread" },
-    { label: "Drawings", value: "Drawings" },
-    { label: "Finance", value: "Finance" },
-    { label: "Meetings", value: "Meetings" },
-  ];
+const filters = [
+  {
+    label: `All (${mockNotifications.length})`,
+    value: "All",
+  },
+  {
+    label: `Unread (${
+      mockNotifications.filter((n) => n.isUnread).length
+    })`,
+    value: "Unread",
+  },
+  {
+    label: `Drawings (${
+      mockNotifications.filter(
+        (n) => n.category === "Drawings"
+      ).length
+    })`,
+    value: "Drawings",
+  },
+  {
+    label: `Finance (${
+      mockNotifications.filter(
+        (n) => n.category === "Finance"
+      ).length
+    })`,
+    value: "Finance",
+  },
+  {
+    label: `Meetings (${
+      mockNotifications.filter(
+        (n) => n.category === "Meetings"
+      ).length
+    })`,
+    value: "Meetings",
+  },
+];
 
   const getFilteredNotifications = () => {
     if (activeFilter === "All") return mockNotifications;
@@ -288,7 +317,7 @@ const NotificationsView = () => {
 
                 {/* Content */}
                 <div className="flex-1">
-                  <h3 className="text-gray-900  font-semibold md:text-base text-xs mb-1 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-gray-900  font-semibold md:text-base text-xs mb-1">
                     {notification.title}
                   </h3>
                   <p className="text-gray-500 text-sm leading-relaxed mb-2">

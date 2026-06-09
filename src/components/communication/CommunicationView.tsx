@@ -1,243 +1,360 @@
-import { Send } from "lucide-react";
 import { useState } from "react";
+import ChatInfoDrawer from "./chatInfoModal";
+import { Search, MessageCircle, MoveLeft, VideoIcon, AlertCircle } from "lucide-react";
+import Megaphone from "../../assets/new-images/megaphone.svg";
 
-const CommunicationView = () => {
-  const [activeTab, setActiveTab] = useState<"Departments" | "Direct">(
-    "Direct"
+const departments = [
+  { name: "Marketing Team", color: "bg-blue-500", count: 3 },
+  { name: "Accounting Team", color: "bg-green-500" },
+  { name: "Construction Team", color: "bg-yellow-500", count: 1 },
+  { name: "Plant Management", color: "bg-purple-500" },
+];
+
+const directChats = [
+  {
+    name: "Michael Chen",
+    avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+  },
+  {
+    name: "Sarah Johnson",
+    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+  },
+  {
+    name: "David Miller",
+    avatar: "https://randomuser.me/api/portraits/men/75.jpg",
+  },
+];
+
+export default function CommunicationView() {
+  const [activeTab, setActiveTab] = useState<"departments" | "direct">(
+    "departments"
   );
-  const [showChat, setShowChat] = useState(false);
-  const [messageInput, setMessageInput] = useState("");
-
-  const contacts = [
-    {
-      id: 1,
-      name: "Michael Chen (Project Lead)",
-      avatar: "https://i.pravatar.cc/150?u=michael",
-    },
-  ];
-
-  const messages = [
-    {
-      id: 1,
-      sender: "Michael Chen",
-      text: "Hi, I need a quote for a 40*60 workshop in Texas.",
-      time: "2024-10-10 09:30 pm",
-      isMe: false,
-    },
-  ];
-
+  const [activeChat, setActiveChat] = useState(false);
+  const [mobileChatOpen, setMobileChatOpen] = useState(false);
+  const [chatMeta, setChatMeta] = useState<{
+    name: string;
+    type: "department" | "direct";
+  } | null>(null);
+  const [openInfoModal, setOpenInfoModal] = useState(false);
   return (
-    <div className="flex h-[calc(100vh-140px)] bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden m-5">
-      <div
-        className={`w-full md:w-80 border-r border-gray-200 flex-col bg-white ${
-          showChat ? "hidden md:flex" : "flex"
-        }`}
-      >
-        <div className="p-4 border-b border-gray-100 flex items-center gap-3">
-          <img
-            src="https://i.pravatar.cc/150?u=sarah"
-            alt="Sarah Johnson"
-            className="w-10 h-10 rounded-full"
-          />
-          <div>
-            <h3 className="font-semibold text-gray-800 text-sm">
-              Sarah Johnson
-            </h3>
-            <p className="text-xs text-gray-500">Plant Lead</p>
-          </div>
-        </div>
-
-        {/* Search */}
-        <div className="p-4 pb-2">
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Search chats..."
-              className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-100 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
-            />
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="w-4 h-4"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+    <div className="h-[calc(100vh-90px)] rounded-xl overflow-hidden p-5">
+      <div className="h-full overflow-hidden bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] relative">
+        <div className="flex border-b">
+          <div className={`md:w-[320px] w-full md:border-r flex-col bg-white ${mobileChatOpen ? "hidden" : "flex"}`}>
+            <div className="p-4 pb-0 flex items-center gap-3">
+              <div className="relative">
+                <img
+                  src="https://i.pravatar.cc/40"
+                  className="w-10 h-10 rounded-full"
                 />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        {/* Tabs */}
-        <div className="flex border-b border-gray-100 mt-2">
-          <button
-            className={`flex-1 pb-3 text-sm font-medium ${
-              activeTab === "Departments"
-                ? "text-blue-600 border-b-2 border-blue-600"
-                : "text-gray-500 hover:text-gray-700"
-            }`}
-            onClick={() => setActiveTab("Departments")}
-          >
-            Departments
-          </button>
-          <button
-            className={`flex-1 pb-3 text-sm font-medium ${
-              activeTab === "Direct"
-                ? "text-blue-600 border-b-2 border-blue-600"
-                : "text-gray-500 hover:text-gray-700"
-            }`}
-            onClick={() => setActiveTab("Direct")}
-          >
-            Direct
-          </button>
-        </div>
-
-        {/* Contacts List */}
-        <div className="flex-1 overflow-y-auto">
-          {activeTab === "Direct" && (
-            <div className="bg-blue-50/50">
-              {contacts.map((contact) => (
-                <div
-                  key={contact.id}
-                  onClick={() => setShowChat(true)}
-                  className="flex items-center gap-3 p-4 cursor-pointer hover:bg-blue-50 transition-colors border-l-4 border-blue-600 bg-blue-50"
-                >
-                  <div className="relative">
-                    <img
-                      src={contact.avatar}
-                      alt={contact.name}
-                      className="w-10 h-10 rounded-full object-cover"
-                    />
-                    {/* Online Indicator (implied) */}
-                    {/* <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white rounded-full"></div> */}
-                  </div>
-                  <h4 className="text-sm font-medium text-gray-800">
-                    {contact.name}
-                  </h4>
-                </div>
-              ))}
-            </div>
-          )}
-          {activeTab === "Departments" && (
-            <div className="p-4 text-center text-sm text-gray-400">
-              No departments found
-            </div>
-          )}
-        </div>
-
-        {/* New Chat Button */}
-        <div className="p-4 border-t border-gray-100">
-          <button className="w-full flex items-center justify-center gap-2 py-2.5 border border-dashed border-gray-300 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-400 transition-colors">
-            <span>+</span> New Chat
-          </button>
-        </div>
-        {/* Team Online Status */}
-        <div className="px-4 py-3 bg-gray-50 text-xs text-gray-500 flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-green-500"></div>
-          Team Online
-        </div>
-      </div>
-
-      {/* Right Content - Chat Area */}
-      <div
-        className={`flex-1 flex-col bg-[#FAFCFF] relative ${
-          showChat ? "flex" : "hidden md:flex"
-        }`}
-      >
-        {/* Mobile Back Header */}
-        <div className="md:hidden p-4 border-b border-gray-200 flex items-center gap-3 bg-white">
-          <button
-            onClick={() => setShowChat(false)}
-            className="p-1 -ml-2 text-gray-600 hover:bg-gray-100 rounded-full"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.5}
-              stroke="currentColor"
-              className="w-6 h-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15.75 19.5L8.25 12l7.5-7.5"
-              />
-            </svg>
-          </button>
-          <div className="flex items-center gap-2">
-            <img
-              src={contacts[0].avatar}
-              alt=""
-              className="w-8 h-8 rounded-full object-cover"
-            />
-            <h3 className="font-semibold text-gray-800 text-sm">
-              {contacts[0].name}
-            </h3>
-          </div>
-        </div>
-
-        {/* Chat Messages */}
-        <div className="flex-1 overflow-y-auto p-4 md:p-8 space-y-6">
-          {messages.map((message) => (
-            <div
-              key={message.id}
-              className={`flex ${
-                message.isMe ? "justify-end" : "justify-start"
-              }`}
-            >
-              <div
-                className={`max-w-[85%] md:max-w-[70%] ${
-                  message.isMe ? "items-end" : "items-start"
-                } flex flex-col`}
-              >
-                <div
-                  className={`p-4 rounded-2xl text-sm ${
-                    message.isMe
-                      ? "bg-blue-600 text-white rounded-br-none"
-                      : "bg-gray-100 text-gray-800 rounded-bl-none"
-                  }`}
-                >
-                  {message.text}
-                </div>
-                <span className="text-[10px] text-gray-400 mt-1 px-1">
-                  {message.time}
-                </span>
+                <span className="absolute left-7 top-7 w-3 h-3 bg-green-500 rounded-full" />
+              </div>
+              <div>
+                <p className="font-semibold text-base text-[#111827]">Sarah Johnson</p>
+                <p className="text-sm text-[#6B7280]">Marketing</p>
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* Chat Input */}
-        <div className="p-4 md:p-6 bg-white border-t border-gray-100">
-          <div className="flex items-center gap-3">
-            <div className="flex-1 relative">
-              <input
-                type="text"
-                value={messageInput}
-                onChange={(e) => setMessageInput(e.target.value)}
-                placeholder="Type your message..."
-                className="w-full pl-5 pr-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm"
-              />
+            <div className="p-4 border-b">
+              <div className="flex items-center border border-[#D1D5DB] rounded-lg px-3 py-2">
+                <Search className="h-4 w-4 text-[#9CA3AF]" />
+                <input
+                  placeholder="Search chats..."
+                  className="ml-2 outline-none w-full text-sm placeholder:text-[#9CA3AF] text-[#111827]"
+                />
+              </div>
             </div>
-            <button className="bg-[linear-gradient(90deg,#2563EB_0%,#4F46E5_100%)] text-white px-4 md:px-6 py-3 rounded-lg flex items-center gap-2 font-normal hover:opacity-90 transition-opacity whitespace-nowrap">
-              <Send className="w-5 h-5" />
-              <span className="hidden md:inline text-base">Send</span>
-            </button>
+
+            <div className="flex border-b">
+              <button
+                onClick={() => setActiveTab("departments")}
+                className={`flex-1 py-3 text-sm font-medium ${
+                  activeTab === "departments"
+                    ? "text-[#2563EB] border-b-2 border-[#2563EB]"
+                    : "text-[#6B7280] border-b-2 border-transparent"
+                }`}
+              >
+                Departments
+              </button>
+
+              <button
+                onClick={() => setActiveTab("direct")}
+                className={`flex-1 py-3 text-sm font-medium ${
+                  activeTab === "direct"
+                    ? "text-[#2563EB] border-b-2 border-[#2563EB]"
+                    : "text-[#6B7280] border-b-2 border-transparent"
+                }`}
+              >
+                Direct
+              </button>
+            </div>
+
+            <div className="p-2 space-y-1 h-[calc(100vh-413px)] overflow-auto scroll-hide">
+              {activeTab === "departments" &&
+                departments.map((item) => (
+                  <div
+                    key={item.name}
+                    onClick={() => {
+                      setActiveChat(true);
+                      setChatMeta({
+                        name: item.name,
+                        type: "department",
+                      });
+                      if (window.innerWidth < 767) {
+                        setMobileChatOpen(true);
+                      }
+                    }}
+                    className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer
+                      ${
+                        chatMeta?.name === item.name && chatMeta?.type === "department"
+                          ? "bg-[#EFF6FF]"
+                          : "hover:bg-[#EFF6FF]"
+                      }
+                    `}
+                  >
+                    <div
+                      className={`w-8 h-8 rounded-[8px] ${item.color} flex items-center justify-center text-white`}
+                    >
+                      <img src={Megaphone} alt="" />
+                    </div>
+
+                    <span className="flex-1 text-sm font-medium text-[#111827]">
+                      {item.name}
+                    </span>
+
+                    {item.count && (
+                      <span className="bg-[#3B82F6] text-white text-xs px-2 py-0.5 rounded-full">
+                        {item.count}
+                      </span>
+                    )}
+                  </div>
+                ))}
+
+              {activeTab === "direct" &&
+                directChats.map((user) => (
+                  <div
+                    key={user.name}
+                    onClick={() => {
+                      setActiveChat(true);
+                      setChatMeta({
+                        name: user.name,
+                        type: "direct",
+                      });
+                      if (window.innerWidth < 767) {
+                        setMobileChatOpen(true);
+                      }
+                    }}
+                    className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer
+                      ${
+                        chatMeta?.name === user.name && chatMeta?.type === "direct"
+                          ? "bg-[#EFF6FF]"
+                          : "hover:bg-[#EFF6FF]"
+                      }
+                    `}
+                  >
+
+                    <img
+                      src={user.avatar}
+                      alt={user.name}
+                      className="w-8 h-8 rounded-full object-cover"
+                    />
+
+                    <span className="font-medium text-sm text-[#111827]">
+                      {user.name}
+                    </span>
+                  </div>
+                ))}
+            </div>
+
+            <div className="p-4 border-t text-[#4B5563] flex justify-center h-[58px]">
+              <span className="text-sm flex justify-center items-center font-medium">+ New Chat</span>
+            </div>
           </div>
-          <div className="text-center mt-2 text-xs text-gray-400">
+          <div className={`flex-1 ${mobileChatOpen ? "md:flex" : "hidden"} md:flex flex-col`}>
+            <div className="flex-1 flex flex-col ">
+              {!activeChat ? (
+                <div className="flex-1 flex flex-col items-center justify-center text-center">
+                  <div className="text-gray-300 text-6xl mb-4">
+                    <MessageCircle className="h-16 w-16" />
+                  </div>
+                  <p className="text-lg font-medium text-[#111827]">
+                    Select a chat to start messaging
+                  </p>
+                  <p className="text-base text-[#6B7280] mt-2">
+                    Choose from your departments, direct messages, or
+                    cross-department channels
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div className="border-b px-6 py-4 flex items-center justify-between bg-white">
+                    <div className="flex items-center cursor-pointer gap-3">
+                      <div className="h-10 flex items-center md:hidden" onClick={() => setMobileChatOpen(false)}>
+                        <MoveLeft className="h-5 w-5 text-[#6B7280]" />
+                      </div>
+                      <div className="w-10 h-10 rounded-[8px] bg-[#3B82F6] flex items-center justify-center text-white" onClick={() => setOpenInfoModal(true)}>
+                        <img src={Megaphone} alt="" />
+                      </div>
+                      <div onClick={() => setOpenInfoModal(true)}>
+                        <p className="font-semibold text-base text-[#111827]">
+                          Marketing Team
+                        </p>
+                        <p className="text-sm text-[#6B7280] flex items-center gap-1">
+                          2 members <span className="text-3xl leading-[14px]">·</span> Marketing
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center md:gap-5 gap-2 text-[#6B7280]">
+                      {/* <img className="cursor-pointer" src={CallIcon} alt="" /> */}
+                      <VideoIcon className="h-5 w-5 cursor-pointer" />
+                      <span onClick={() => setOpenInfoModal(true)} className="cursor-pointer">
+                      <AlertCircle className="h-5 w-5 cursor-pointer" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 space-y-6 h-[calc(100vh-314px)] overflow-auto bg-white">
+                    <div className="flex gap-3 items-start">
+                      <img
+                        src="https://i.pravatar.cc/40?img=3"
+                        className="w-8 h-8 rounded-full object-cover"
+                      />
+                      <div>
+                        <p className="font-medium text-[#111827] text-sm">John Doe</p>
+                        <div className="mt-1 bg-[#F3F4F6] rounded-[10px] px-4 py-3 max-w-md text-[13px]">
+                          Hi, I need a quote for a 40×60 workshop in Texas.
+                          <p className="text-[11px] text-[#767676] mt-1">
+                            2024-10-10 09:30 pm
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3 items-start justify-end">
+                      <div className="text-right">
+                        <p className="font-medium text-[#111827] text-sm">Sarah Lee</p>
+                        <div className="mt-1 text-start bg-[#2563EB] text-white rounded-[10px] text-[13px] px-4 py-3 max-w-md">
+                          Hello John! I'd be happy to help you with that. Can
+                          you tell me more about the intended use and
+                          requirements?
+                          <p className="text-[11px] text-[#E5E7EB] mt-1">
+                            2024-10-10 09:30 pm
+                          </p>
+                        </div>
+                      </div>
+                      <img
+                        src="https://i.pravatar.cc/40?img=5"
+                        className="w-8 h-8 rounded-full"
+                      />
+                    </div>
+
+                    <div className="flex gap-3 items-start">
+                      <div className="text-2xl">🤖</div>
+                      <div>
+                        <p className="font-medium text-[#111827] text-sm">
+                          Artificial Intelligence
+                        </p>
+                        <div className="mt-1 bg-[#F3F4F6] rounded-[10px] px-4 py-3 max-w-md text-[13px]">
+                          Okay Sir, sending details to your inbox
+                          <p className="text-[11px] text-[#767676] mt-1">
+                            2024-10-10 09:30 pm
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3 items-start justify-end">
+                      <div className="text-right">
+                        <p className="font-medium text-[#111827] text-sm">Sarah Lee</p>
+                        <div className="mt-1 text-start bg-[#2563EB] text-white rounded-[10px] text-[13px] px-4 py-3 max-w-md">
+                          Hello John! I'd be happy to help you with that. Can
+                          you tell me more about the intended use and
+                          requirements?
+                          <p className="text-[11px] text-[#E5E7EB] mt-1">
+                            2024-10-10 09:30 pm
+                          </p>
+                        </div>
+                      </div>
+                      <img
+                        src="https://i.pravatar.cc/40?img=5"
+                        className="w-8 h-8 rounded-full"
+                      />
+                    </div>
+
+                    <div className="flex gap-3 items-start">
+                      <div className="text-2xl">🤖</div>
+                      <div>
+                        <p className="font-medium text-[#111827] text-sm">
+                          Artificial Intelligence
+                        </p>
+                        <div className="mt-1 bg-[#F3F4F6] rounded-[10px] px-4 py-3 max-w-md text-[13px]">
+                          Okay Sir, sending details to your inbox
+                          <p className="text-[11px] text-[#767676] mt-1">
+                            2024-10-10 09:30 pm
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3 items-start justify-end">
+                      <div className="text-right">
+                        <p className="font-medium text-[#111827] text-sm">Sarah Lee</p>
+                        <div className="mt-1 text-start bg-[#2563EB] text-white rounded-[10px] text-[13px] px-4 py-3 max-w-md">
+                          Hello John! I'd be happy to help you with that. Can
+                          you tell me more about the intended use and
+                          requirements?
+                          <p className="text-[11px] text-[#E5E7EB] mt-1">
+                            2024-10-10 09:30 pm
+                          </p>
+                        </div>
+                      </div>
+                      <img
+                        src="https://i.pravatar.cc/40?img=5"
+                        className="w-8 h-8 rounded-full"
+                      />
+                    </div>
+
+                    <div className="flex gap-3 items-start">
+                      <div className="text-2xl">🤖</div>
+                      <div>
+                        <p className="font-medium text-[#111827] text-sm">
+                          Artificial Intelligence
+                        </p>
+                        <div className="mt-1 bg-[#F3F4F6] rounded-[10px] px-4 py-3 max-w-md text-[13px]">
+                          Okay Sir, sending details to your inbox
+                          <p className="text-[11px] text-[#767676] mt-1">
+                            2024-10-10 09:30 pm
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div className="px-4 py-[10px] border-t flex items-center gap-3 bg-white">
+              <input
+                placeholder="Type your message..."
+                className="flex-1 border border-[#D6D6D6] rounded-[8px] px-4 h-[40px] text-sm placeholder:text-[#767676] flex items-center outline-none"
+              />
+              <button className="bg-gradient-to-r from-[#2563EB] to-[#4F46E5] text-white px-6 h-[38px] flex rounded-[8px] items-center gap-2">
+                ➤ Send
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center h-11">
+          <div className={`md:w-[320px] w-full px-4 py-1 text-sm text-[#6B7280] items-center justify-center gap-1 ${mobileChatOpen ? "hidden" : "flex"} md:flex`}>
+            <span className="inline-block mr-1">🟢</span> Online <span className="text-3xl">·</span> 4 users online
+          </div>
+          <div className={`flex-1 text-center text-sm text-[#6B7280] py-3 ${mobileChatOpen ? "md:flex" : "hidden"} md:flex justify-center`}>
             Last sync: just now
           </div>
         </div>
+        <ChatInfoDrawer open={openInfoModal} onClose={() => setOpenInfoModal(false)} />
       </div>
     </div>
   );
-};
-
-export default CommunicationView;
+}

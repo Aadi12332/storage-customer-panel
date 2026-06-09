@@ -10,9 +10,12 @@ import type { PaymentItem, PaymentHistoryItem } from "@/data/PaymentsData";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
+import PaymentModal from "./PaymentModal";
+import { useState } from "react";
 
 const PaymentsPage = () => {
   const navigate = useNavigate();
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const renderPaymentRow = (item: PaymentItem, color: string) => (
     <tr key={item.id} className="border-b border-gray-50 last:border-0">
       <td className="py-4 px-4 md:text-sm text-xs max-w-[150px] text-[#6B7280] first:pl-0">
@@ -32,10 +35,10 @@ const PaymentsPage = () => {
       </td>
       <td className="py-4 px-4 text-right last:pr-0 max-w-[150px] flex justify-center items-center">
         <Button
-          onClick={() => navigate("/document_preview")}
+          onClick={() => setIsPaymentModalOpen(true)}
           className={cn(
             "text-white px-6 py-1 h-auto text-xs font-semibold rounded-md",
-            color
+            color,
           )}
         >
           Pay Now
@@ -119,6 +122,11 @@ const PaymentsPage = () => {
           renderPaymentRow(item, "bg-[#EF4444] hover:bg-[#DC2626]")
         }
         headRowClassName="border-b border-[#00000033]"
+      />
+
+      <PaymentModal
+        isOpen={isPaymentModalOpen}
+        onClose={() => setIsPaymentModalOpen(false)}
       />
 
       {/* Payment History */}

@@ -8,7 +8,7 @@ import DocumentPDF from "../../assets/dummy-pdf_2.pdf";
 const DocumentCard = ({ document }: { document: Document }) => {
   const navigate = useNavigate();
   return (
-    <div className="bg-white border border-gray-100 rounded-md md:p-4 p-2 flex items-center justify-between gap-4 group hover:shadow-md transition-shadow w-fit">
+    <div className="bg-white border border-gray-100 rounded-md md:p-4 p-2 flex items-center justify-between gap-4 group hover:shadow-md transition-shadow flex-1">
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-red-500">
           <img src={PinkFileIcon} alt="" className="h-6 w-6" />
@@ -79,7 +79,7 @@ const DocumentCard = ({ document }: { document: Document }) => {
 
 const ProjectsDocumentList = () => {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100/50 mb-10 overflow-hidden">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100/50 overflow-hidden">
       <div className="md:p-6 p-4 border-b border-gray-300">
         <h2 className="md:text-xl text-lg font-semibold text-(--text-color-black) font-inter">
           Agreement & Contract
@@ -92,7 +92,7 @@ const ProjectsDocumentList = () => {
             key={index}
             className="md:space-y-6 space-y-4 border p-4 rounded-md"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 className="md:text-xl text-base font-semibold text-(--text-color-black) font-inter">
                   {project.projectName}
@@ -101,10 +101,18 @@ const ProjectsDocumentList = () => {
                   {project.projectCode}
                 </p>
               </div>
-              <div className="flex items-start gap-10 flex-wrap mr-auto">
+              <div className="flex items-start gap-10 flex-wrap">
                 <div className="max-w-[120px]">
                   <p className="md:text-sm text-xs font-normal text-black">
                     {project.siteLocation}
+                  </p>
+                </div>
+                <div className="max-w-[120px]">
+                  <p className="text-xs font-normal text-black">
+                    Last Update On
+                  </p>
+                  <p className="text-md font-normal text-black">
+                    25-apr-2026
                   </p>
                 </div>
               </div>

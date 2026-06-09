@@ -1,3 +1,4 @@
+
 import TitleSubtitle from "../components/common_components/TitleSubtitle";
 import BlueAddUserIcon from "../assets/icon/BlueAddUserIcon.svg";
 import StatCard from "@/components/ui/stat-card";
@@ -16,7 +17,7 @@ const nextDeliveryData = {
   title: "Primary Frame Steel",
   description: "Main structural steel beams for warehouse frame",
   deliveryId: "DEL-1001",
-  status: "scheduled",
+  status: "inTransit",
 
   deliveryInfo: {
     date: "Wednesday, March 25, 2026",
@@ -297,7 +298,7 @@ const Dashboard = () => {
         })}
       </div>
 
-      <NextDeliveryCard data={nextDeliveryData} />
+      <NextDeliveryCard data={nextDeliveryData} dashboardpage={true} />
     </div>
   );
 };

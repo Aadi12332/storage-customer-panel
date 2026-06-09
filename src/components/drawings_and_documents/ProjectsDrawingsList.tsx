@@ -18,7 +18,7 @@ const StatusPill = ({ status }: { status: Drawing["status"] }) => {
   return (
     <span
       className={cn(
-        "px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap absolute md:-top-11 lg:-left-10 -top-8 ",
+        "px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap absolute -top-3 right-3",
         statusStyles[status]
       )}
     >
@@ -35,22 +35,22 @@ const DrawingCard = ({
   onView: () => void;
 }) => {
   return (
-    <div className="bg-white border border-gray-100 rounded-md md:p-4 p-2 flex items-center justify-between gap-4 group hover:shadow-md transition-shadow w-fit">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-red-500">
-          <img src={PinkFileIcon} alt="" className="h-6 w-6" />
+    <div className="bg-white border border-gray-100 rounded-md md:p-3 p-2 flex items-center justify-between gap-4 group hover:shadow-md transition-shadow flex-1 relative">
+      <StatusPill status={drawing.status} />
+      <div className="flex items-center gap-2">
+        <div className="xl:w-10 xl:h-10 w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-red-500">
+          <img src={PinkFileIcon} alt="" className="xl:h-6 h-5 xl:w-6 w-5" />
         </div>
         <div className="flex flex-col mr-4">
-          <span className="text-sm font-semibold text-gray-900 transition-colors truncate max-w-[150px] lg:max-w-none">
+          <span className="text-sm font-semibold text-gray-900 transition-colors">
             {drawing.name}
           </span>
           <span className="text-xs text-gray-400">{drawing.size}</span>
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         <div className="flex flex-col items-end gap-4 relative">
-          <StatusPill status={drawing.status} />
           <div className="flex items-center gap-3 lg:hidden">
             <a href={DrawingPlanImg} download="dashboard-image.png">
               <ArrowDown className="h-4 w-4 text-[#333333] cursor-pointer" />
@@ -61,7 +61,7 @@ const DrawingCard = ({
             />
           </div>
         </div>
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2">
           <a href={DrawingPlanImg} download="dashboard-image.png">
             <ArrowDown className="h-4 w-4 text-[#333333] cursor-pointer" />
           </a>
@@ -90,7 +90,7 @@ const ProjectsDrawingsList = () => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100/50 mb-10 overflow-hidden">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100/50 overflow-hidden">
       <div className="md:p-6 p-4 border-b border-gray-300">
         <h2 className="md:text-xl text-lg font-semibold text-(--text-color-black) font-inter">
           Projects & Drawings
@@ -141,7 +141,7 @@ const ProjectsDrawingsList = () => {
               <h4 className="md:text-base text-sm font-semibold text-black">
                 Attachments & Drawings
               </h4>
-              <div className="flex flex-wrap gap-5 justify-between">
+              <div className="grid xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 gap-4 justify-between">
                 {project.drawings.map((drawing) => (
                   <DrawingCard
                     key={drawing.id}
@@ -166,6 +166,7 @@ const ProjectsDrawingsList = () => {
           setModalTitle("Comment Sent Successfully");
         }}
       />
+      
       <SuccessModal
         isOpen={isSuccessModalOpen}
         onClose={() => setIsSuccessModalOpen(false)}

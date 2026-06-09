@@ -1,75 +1,87 @@
-import { useNavigate, useLocation } from "react-router-dom";
+
+
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Download, MoveLeft, Wallet } from "lucide-react";
 import logo from "@/assets/logo.svg";
 import invoice from "../assets/Invoice_placeholder.png";
+import PaymentModal from "./payments_and_invoices/PaymentModal";
+import { useState } from "react";
 
 export default function InvoicePreview() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+
   const {
     invoiceNumber = "2460",
-    date = "2025-10-25",
+    date = "10-25-2025",
     daysToPay = "15",
     items = [],
-    subtotal = 0,
-    taxAmount = 0,
-    total = 0,
+    subtotal = 1917952,
+    taxAmount = 153436.15,
+    total = 2071388.16,
   } = location.state || {};
 
   const deposit = total * 0.25;
 
+  const FALLBACK_IMAGE =
+    "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200";
+
   return (
-    <div className="md:px-5 px-2 pt-2 md:pt-5 pb-10 space-y-6">
-      {/* Top Actions */}
-      <div className="flex justify-between items-center mb-8 mt-1 max-w-7xl gap-4 mr-auto flex-wrap">
+    <div className="space-y-6 px-2 pb-10 pt-3 md:px-5 md:pt-5">
+      <div className="w-full flex flex-wrap items-center justify-between gap-4">
         <Button
           variant="outline"
-          className="bg-[#2563EB] hover:bg-blue-700 hover:text-white md:text-sm text-xs  text-white min-w-[100px] gap-2"
+          className="min-w-[120px] bg-[#2563EB] text-white hover:bg-[#1D4ED8] hover:text-white"
           onClick={() => navigate(-1)}
         >
-          <MoveLeft className="w-4 h-4" />
+          <MoveLeft className="h-4 w-4" />
           Back
         </Button>
-        <div className="flex flex-wrap gap-2 ml-auto">
-          <Button asChild className="bg-[#2563EB] hover:bg-blue-700 md:text-sm text-xs  text-white min-w-[100px] gap-2">
-            <a href={invoice} download="invoice.png">
-              <Download className="w-4 h-4" />
-              download
+
+        <div className="flex gap-3">
+          <Button
+            asChild
+            className="bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+          >
+            <a href={invoice} download>
+              <Download className="h-4 w-4" />
+              Download
             </a>
           </Button>
+
           <Button
-            variant={"outline"}
-            className="bg-white hover:bg-gray-50 text-gray-700 border-gray-200 min-w-[100px]"
-            onClick={() => navigate("/document_preview")}
+            variant="outline"
+            onClick={() => setIsPaymentModalOpen(true)}
           >
-            <Wallet className="w-4 h-4" />
+            <Wallet className="h-4 w-4" />
             Payments
           </Button>
         </div>
       </div>
 
-      <div className="bg-white rounded-[4px] p-4 sm:py-5 md:px-12 shadow-sm mr-auto max-w-7xl">
-        <h1 className="text-center text-gray-300 font-semibold text-md md:text-xl tracking-widest uppercase mb-2">
+            <PaymentModal
+        isOpen={isPaymentModalOpen}
+        onClose={() => setIsPaymentModalOpen(false)}
+      />
+
+      <div className="w-full rounded-lg bg-white px-10 py-8 shadow-sm">
+        <h1 className="mb-10 text-center text-[22px] font-bold uppercase text-[#BDBDBD]">
           Invoice
         </h1>
 
-        {/* Header Section */}
-        <div className="flex flex-col justify-between gap-12 mb-16">
-          <div className="space-y-6">
-            <div className="flex items-center gap-2">
-              <div className="flex items-center shrink-0">
-                <img
-                  src={logo}
-                  alt="Logo"
-                  className="md:w-29 w-20 md:h-16  object-contain"
-                />
-              </div>
-            </div>
+        <div className="mb-20">
+          <div>
+            <img
+              src={logo}
+              alt="logo"
+              className="h-20 w-auto object-contain"
+            />
           </div>
 
-          <div className="flex justify-between flex-wrap">
-            <div className="text-xs text-gray-500 leading-relaxed">
+          <div className="mt-10 flex flex-wrap justify-between gap-10">
+            <div className="text-[16px] leading-7 text-[#667085]">
               1851 Madison Ave Suite 300
               <br />
               Council Bluffs, IA
@@ -82,170 +94,233 @@ export default function InvoicePreview() {
               <br />
               www.storagematerials.com
             </div>
-            <div className="min-w-[200px] space-y-2">
-              <div className="flex justify-between text-xs">
-                <span className="text-gray-500 font-medium">Payment terms</span>
-                <span className="text-gray-900">{daysToPay} days</span>
+
+            <div className="w-[260px] space-y-4">
+              <div className="flex justify-between text-[16px]">
+                <span>Payment terms</span>
+                <span>{daysToPay} days</span>
               </div>
-              <div className="flex justify-between text-xs">
-                <span className="text-gray-500 font-medium">Invoice #</span>
-                <span className="text-gray-900">{invoiceNumber}</span>
+
+              <div className="flex justify-between text-[16px]">
+                <span>Invoice #</span>
+                <span>{invoiceNumber}</span>
               </div>
-              <div className="flex justify-between text-xs">
-                <span className="text-gray-500 font-medium">Date</span>
-                <span className="text-gray-900">{date}</span>
+
+              <div className="flex justify-between text-[16px]">
+                <span>Date</span>
+                <span>{date}</span>
               </div>
-              <div className="flex justify-between text-xs">
-                <span className="text-gray-500 font-medium">
-                  Business/Tax #
-                </span>
-                <span className="text-gray-900">99- 4515145</span>
+
+              <div className="flex justify-between text-[16px]">
+                <span>Business/Tax #</span>
+                <span>99-4515145</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Line Items */}
-        <div className="mb-12">
-          <div className="flex justify-between border-b border-gray-800 pb-2 mb-6">
-            <span className="text-xs font-bold text-gray-700">Description</span>
-            <span className="text-xs font-bold text-gray-700">Total</span>
+        <div className="mb-16">
+          <div className="mb-8 flex justify-between border-b border-[#344054] pb-3">
+            <span className="text-[18px] font-medium text-[#101828]">
+              Description
+            </span>
+
+            <span className="text-[18px] font-medium text-[#101828]">
+              Total
+            </span>
           </div>
 
-          <div className="space-y-8">
-            {items.map((item: any, index: number) => (
-              <div
-                key={item.id}
-                className={index > 0 ? "border-t border-gray-100 pt-4" : ""}
-              >
-                <div className="flex justify-between mb-2">
-                  <span className="text-xs text-gray-600 font-medium">
-                    {item.description || "Item Description"}
-                  </span>
-                  {/* Calculate item total */}
-                  <span className="text-xs text-gray-600">
-                    $
-                    {(item.rate * item.quantity).toLocaleString("en-US", {
-                      minimumFractionDigits: 2,
-                    })}
-                  </span>
-                </div>
+          <div className="space-y-10">
+            {items.length > 0 ? (
+              items.map((item: any, index: number) => (
+                <div
+                  key={item.id}
+                  className={
+                    index > 0 ? "border-t border-[#E4E7EC] pt-5" : ""
+                  }
+                >
+                  <div className="mb-2 flex justify-between">
+                    <span className="text-[18px] text-[#667085]">
+                      {item.description}
+                    </span>
 
-                {item.notes && (
-                  <div className="text-[10px] text-gray-400 mb-2">
-                    {item.notes}
+                    <span className="text-[18px] text-[#667085]">
+                      $
+                      {(item.rate * item.quantity).toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                      })}
+                    </span>
                   </div>
-                )}
 
-                {/* Display Photos if any */}
-                {item.photos && item.photos.length > 0 && (
-                  <div className="flex flex-wrap gap-4 mt-3 mb-4">
-                    {item.photos.map((photo: string, i: number) => (
-                      <div
-                        key={i}
-                        className="w-64 h-40 overflow-hidden rounded-sm bg-gray-100"
-                      >
-                        {/* Use the photo URL if it looks like a blob/url, otherwise placeholder */}
+                  {item.notes && (
+                    <p className="text-[15px] text-[#98A2B3]">
+                      {item.notes}
+                    </p>
+                  )}
+
+                  {item.photos?.length > 0 && (
+                    <div className="mt-6">
+                      <div className="h-[260px] w-[260px] overflow-hidden">
                         <img
                           src={
-                            photo.startsWith("blob:") ||
-                            photo.startsWith("http")
-                              ? photo
-                              : "https://imgs.search.brave.com/qyGIZ8Tf6zNalRP3knHgsIDVq3uJ1VWh0wHo4Y44VoM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tYXJr/ZXRwbGFjZS5jYW52/YS5jb20vcWgweTAv/TUFFTl9XcWgweTAv/MS90bC9jYW52YS1u/YXR1cmUtcGhvdG9z/LU1BRU5fV3FoMHkw/LmpwZw"
+                            item.photos[0]?.startsWith("blob:") ||
+                            item.photos[0]?.startsWith("http")
+                              ? item.photos[0]
+                              : FALLBACK_IMAGE
                           }
-                          alt={`Item photo ${i + 1}`}
-                          className="w-full h-full object-cover"
+                          alt=""
+                          className="h-full w-full object-cover"
                         />
                       </div>
-                    ))}
+                    </div>
+                  )}
+                </div>
+              ))
+            ) : (
+              <>
+                <div>
+                  <div className="mb-2 flex justify-between">
+                    <span className="text-[18px] text-[#667085]">
+                      Building 1
+                    </span>
+
+                    <span className="text-[18px] text-[#667085]">
+                      $75,000.00
+                    </span>
                   </div>
-                )}
-              </div>
-            ))}
-            {/* Fallback to show something if no items */}
-            {items.length === 0 && (
-              <div className="text-center text-gray-400 text-sm py-4">
-                No items added
-              </div>
+
+                  <p className="text-[15px] text-[#98A2B3]">
+                    3500 sq ft building
+                  </p>
+
+                  <div className="mt-6 h-[260px] w-[260px] overflow-hidden">
+                    <img
+                      src={FALLBACK_IMAGE}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div className="border-t border-[#E4E7EC] pt-5">
+                  <div className="mb-2 flex justify-between">
+                    <span className="text-[18px] text-[#667085]">
+                      Building 2
+                    </span>
+
+                    <span className="text-[18px] text-[#667085]">
+                      $75,000.00
+                    </span>
+                  </div>
+
+                  <p className="text-[15px] text-[#98A2B3]">Notes</p>
+                </div>
+
+                <div className="border-t border-[#E4E7EC] pt-5">
+                  <div className="mb-2 flex justify-between">
+                    <span className="text-[18px] text-[#667085]">
+                      Building 3
+                    </span>
+
+                    <span className="text-[18px] text-[#667085]">
+                      $75,000.00
+                    </span>
+                  </div>
+
+                  <p className="text-[15px] text-[#98A2B3]">Notes</p>
+                </div>
+              </>
             )}
           </div>
         </div>
 
-        {/* Summary Section */}
-        <div className="flex justify-end mb-12">
-          <div className="w-64 space-y-3">
-            <div className="flex justify-between text-xs">
-              <span className="text-gray-900 font-bold">Subtotal</span>
-              <span className="text-gray-500">
+        <div className="mb-20 flex justify-end">
+          <div className="w-[320px]">
+            <div className="flex justify-between border-b border-[#E4E7EC] py-3 text-[18px]">
+              <span className="font-semibold">Subtotal</span>
+
+              <span>
                 $
                 {Number(subtotal).toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                 })}
               </span>
             </div>
-            <div className="flex justify-between text-xs border-b border-gray-100 pb-3">
-              <span className="text-gray-500">Tax</span>
-              <span className="text-gray-500">
+
+            <div className="flex justify-between border-b border-[#E4E7EC] py-3 text-[18px]">
+              <span>Tax</span>
+
+              <span>
                 $
                 {Number(taxAmount).toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                 })}
               </span>
             </div>
-            <div className="flex justify-between text-xs pt-1">
-              <span className="text-gray-900 font-bold">Total</span>
-              <span className="text-gray-900 font-bold">
+
+            <div className="flex justify-between py-3 text-[20px] font-bold">
+              <span>Total</span>
+
+              <span>
                 $
                 {Number(total).toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                 })}
               </span>
             </div>
-            <div className="flex justify-between text-xs pt-2 border-t border-gray-100">
-              <span className="text-gray-900 font-medium">Deposit Due</span>
-              <span className="text-gray-900 font-bold">
-                ${deposit.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+
+            <div className="flex justify-between border-t border-[#E4E7EC] py-4 text-[18px] font-semibold">
+              <span>Deposit Due</span>
+
+              <span>
+                $
+                {deposit.toLocaleString("en-US", {
+                  minimumFractionDigits: 2,
+                })}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Payment Schedule */}
-        <div className="mb-16 max-w-lg ml-auto">
-          <h3 className="text-xs font-bold text-gray-900 mb-4">
+        <div className="mb-20 ml-auto w-[520px]">
+          <h3 className="mb-4 text-[20px] font-bold text-[#101828]">
             Payment Schedule
           </h3>
-          <div className="space-y-3">
-            <div className="flex justify-between text-xs border-b border-gray-50 pb-2">
-              <span className="text-gray-500">Deposit(25%)</span>
-              <span className="text-gray-500">
+
+          <div className="space-y-1">
+            <div className="flex justify-between border-b border-[#E4E7EC] py-3 text-[18px]">
+              <span>Deposit (25%)</span>
+              <span>
                 $
                 {(total * 0.25).toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                 })}
               </span>
             </div>
-            <div className="flex justify-between text-xs border-b border-gray-50 pb-2">
-              <span className="text-gray-500">1st payment 50% (50%)</span>
-              <span className="text-gray-900 font-medium">
+
+            <div className="flex justify-between border-b border-[#E4E7EC] py-3 text-[18px]">
+              <span>1st payment 50%</span>
+              <span>
                 $
                 {(total * 0.5).toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                 })}
               </span>
             </div>
-            <div className="flex justify-between text-xs border-b border-gray-50 pb-2">
-              <span className="text-gray-500">2nd payment 20%</span>
-              <span className="text-gray-500">
+
+            <div className="flex justify-between border-b border-[#E4E7EC] py-3 text-[18px]">
+              <span>2nd payment 20%</span>
+              <span>
                 $
                 {(total * 0.2).toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                 })}
               </span>
             </div>
-            <div className="flex justify-between text-xs pb-2">
-              <span className="text-gray-500">Final payment (5%)</span>
-              <span className="text-gray-500">
+
+            <div className="flex justify-between py-3 text-[18px]">
+              <span>Final payment 5%</span>
+              <span>
                 $
                 {(total * 0.05).toLocaleString("en-US", {
                   minimumFractionDigits: 2,
@@ -255,19 +330,23 @@ export default function InvoicePreview() {
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="border-t border-gray-200 pt-6">
-          <p className="text-[10px] text-gray-500 mb-8">
+        <div className="mt-20 border-t border-[#D0D5DD] pt-8">
+          <p className="text-[16px] text-[#667085]">
             Thank you for your business? Reach out with any questions
           </p>
-          <p className="text-[10px] text-gray-500 mb-16">
+
+          <div className="my-8 border-t border-[#D0D5DD]" />
+
+          <p className="text-[16px] text-[#667085]">
             By Signing this document the customer agrees to the services and
             conditions outlined in this document
           </p>
 
-          <div className="flex justify-end">
-            <div className="border-t border-gray-400 w-64 pt-2">
-              <p className="text-xs text-gray-500">Client signature</p>
+          <div className="mt-32 flex justify-end">
+            <div className="w-[320px] border-t border-[#98A2B3] pt-3">
+              <p className="text-[18px] text-[#667085]">
+                Your Signature
+              </p>
             </div>
           </div>
         </div>

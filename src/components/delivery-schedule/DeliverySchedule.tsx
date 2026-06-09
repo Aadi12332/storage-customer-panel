@@ -5,39 +5,152 @@ import NextDeliveryCard from "../dashbord/NextDeliveryCard";
 import ScanQrModal from "./ScanQrModal";
 import CustomSelect from "../common_components/CustomSelect";
 
-const tabs = [
+const deliveries = [
   {
-    id: "upcoming",
-    label: "Upcoming Deliveries",
-    count: 3,
+    className:
+      "border border-lime-300 bg-[#F8FBF0] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.08)]",
+    deliveryId: "DEL-1001",
+    title: "Primary Frame Steel",
+    description: "Main structural steel beams for warehouse frame",
+    status: "inTransit",
+    deliveryInfo: {
+      date: "Wednesday, March 25, 2026",
+      trackingStatus: "Out for Delivery",
+      eta: "Arriving in 45 mins",
+      timeWindow: "08:00 - 12:00",
+      company: "FastFreight Logistics",
+      driver: "John Driver",
+      driverPhone: "(555) 999-8888",
+      estimatedWeight: "45,000 lbs",
+      equipment: ["5,000 lb Forklift required", "Crane needed"],
+    },
+    siteContact: {
+      name: "Mike Roberts",
+      phone: "(555) 123-4567",
+      email: "mike@test.com",
+      address: "Warehouse A",
+      instructions: "Keep materials dry, covered storage area",
+      specialNotes: "Weather protection required",
+    },
+    logistics: {
+      company: "ABC Logistics",
+      driver: "John Doe",
+      phone: "(555) 123-4567",
+      communications: [
+        "Confirmation sent ✔",
+        "48hr reminder ✔",
+        "24hr reminder ✔",
+        "Reschedule notification ⚠",
+      ],
+    },
+      loadSummary: {
+    loadId: "LOAD-001",
+    bundleCount: 6,
+    truckNumber: "TX-4582",
+    totalWeight: "36,000 lbs",
   },
-  {
-    id: "past",
-    label: "Past Deliveries",
-    count: 1,
   },
-  {
-    id: "rescheduled",
-    label: "Rescheduled Deliveries",
-    count: 1,
-  },
-];
 
-const nextDeliveryData = {
-  title: "Primary Frame Steel",
-  description: "Main structural steel beams for warehouse frame",
-  deliveryId: "DEL-1001",
-  status: "scheduled",
+  {
+    isSite: true,
+    className:
+      "border border-white bg-[#FFFFFF] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.08)]",
+    deliveryId: "DEL-1002",
+    title: "Roll-up Doors (3 units)",
+    description: "Commercial grade roll-up doors",
+    status: "confirmed",
+    deliveryInfo: {
+      date: "Thursday, March 26, 2026",
+      trackingStatus: "",
+      eta: "",
+      timeWindow: "13:00 - 17:00",
+      company: "QuickTransport Co.",
+      driver: "Sarah Transport",
+      driverPhone: "(555) 777-6666",
+      estimatedWeight: "2,500 lbs",
+      equipment: ["5,000 lb Forklift required", "Crane needed"],
+    },
+    siteContact: {
+      name: "Mike Roberts",
+      phone: "(555) 123-4567",
+      email: "mike@test.com",
+      address: "Warehouse B",
+      instructions: "Keep materials dry, covered storage area",
+      specialNotes: "Weather protection required",
+    },
+    logistics: {
+      company: "ABC Logistics",
+      driver: "John Doe",
+      phone: "(555) 123-4567",
+      communications: ["Confirmation sent ✔", "48hr reminder ✔"],
+    },
+      loadSummary: {
+    loadId: "LOAD-001",
+    bundleCount: 6,
+    truckNumber: "TX-4582",
+    totalWeight: "36,000 lbs",
+  },
+  },
+
+  {
+    isSite: true,
+    className:
+      "border border-white bg-[#FFFFFF] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.08)]",
+    deliveryId: "DEL-1003",
+    title: "Roll-up Doors (3 units)",
+    description: "Commercial grade roll-up doors",
+    status: "confirmed",
+    deliveryInfo: {
+      date: "Thursday, March 26, 2026",
+      trackingStatus: "",
+      eta: "",
+      timeWindow: "13:00 - 17:00",
+      company: "QuickTransport Co.",
+      driver: "Sarah Transport",
+      driverPhone: "(555) 777-6666",
+      estimatedWeight: "2,500 lbs",
+      equipment: ["5,000 lb Forklift required", "Crane needed"],
+    },
+    siteContact: {
+      name: "Mike Roberts",
+      phone: "(555) 123-4567",
+      email: "mike@test.com",
+      address: "Warehouse B",
+      instructions: "Keep materials dry, covered storage area",
+      specialNotes: "Weather protection required",
+    },
+    logistics: {
+      company: "ABC Logistics",
+      driver: "John Doe",
+      phone: "(555) 123-4567",
+      communications: ["Confirmation sent ✔", "48hr reminder ✔"],
+    },
+      loadSummary: {
+    loadId: "LOAD-001",
+    bundleCount: 6,
+    truckNumber: "TX-4582",
+    totalWeight: "36,000 lbs",
+  },
+  },
+
+  {
+  isSite: false,
+  className:
+    "border border-white bg-[#FFFFFF] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.08)]",
+  deliveryId: "DEL-1005",
+  title: "Trim & Hardware",
+  description: "Finishing materials and fasteners",
+  status: "delivered",
 
   deliveryInfo: {
-    date: "Wednesday, March 25, 2026",
-    trackingStatus: "Out for Delivery",
-    eta: "Arriving in 45 mins",
-    timeWindow: "08:00 - 12:00",
-    company: "FastFreight Logistics",
-    driver: "John Driver",
-    driverPhone: "(555) 999-8888",
-    estimatedWeight: "45,000 lbs",
+    date: "Sunday, March 22, 2026",
+    trackingStatus: "",
+    eta: "",
+    timeWindow: "10:00 - 14:00",
+    company: "Local Delivery Services",
+    driver: "Tom Local",
+    driverPhone: "(555) 555-4444",
+    estimatedWeight: "850 lbs",
     equipment: [
       "5,000 lb Forklift required",
       "Crane needed",
@@ -47,8 +160,12 @@ const nextDeliveryData = {
   siteContact: {
     name: "Mike Roberts",
     phone: "(555) 123-4567",
-    instructions: "Keep materials dry, covered storage area",
-    specialNotes: "Weather protection required",
+    email: "mike@test.com",
+    address: "Warehouse A",
+    instructions:
+      "Keep materials dry, covered storage area",
+    specialNotes:
+      "Weather protection required",
   },
 
   logistics: {
@@ -58,17 +175,125 @@ const nextDeliveryData = {
     communications: [
       "Confirmation sent ✔",
       "48hr reminder ✔",
-      "24hr reminder ✔",
-      "Reschedule notification ⚠️",
     ],
   },
-};
+
+  loadSummary: {
+    loadId: "LOAD-001",
+    bundleCount: 6,
+    truckNumber: "TX-4582",
+    totalWeight: "36,000 lbs",
+  },
+},
+
+  {
+  isSite: true,
+  className:
+    "border border-white bg-[#FFFFFF] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.08)]",
+  deliveryId: "DEL-1006",
+  title: "Insulation Materials",
+  description: "Wall and roof insulation",
+  status: "rescheduled",
+
+  rescheduleInfo: {
+    previousDate: "March 28",
+    newDate: "March 29",
+    reason: "Weather",
+  },
+
+  deliveryInfo: {
+    date: "Sunday, March 29, 2026",
+    trackingStatus: "",
+    eta: "",
+    timeWindow: "08:00 - 12:00",
+    company: "Regional Freight",
+    driver: "Carlos Freight",
+    driverPhone: "(555) 333-2222",
+    estimatedWeight: "12,000 lbs",
+    equipment: [
+      "5,000 lb Forklift required",
+      "Crane needed",
+    ],
+  },
+
+  siteContact: {
+    name: "Mike Roberts",
+    phone: "(555) 123-4567",
+    email: "mike@test.com",
+    address: "Warehouse A",
+    instructions:
+      "Keep materials dry, covered storage area",
+    specialNotes:
+      "Weather protection required",
+  },
+
+  logistics: {
+    company: "ABC Logistics",
+    driver: "John Doe",
+    phone: "(555) 123-4567",
+    communications: [
+      "Reschedule notification ⚠",
+    ],
+  },
+
+  loadSummary: {
+    loadId: "LOAD-001",
+    bundleCount: 6,
+    truckNumber: "TX-4582",
+    totalWeight: "36,000 lbs",
+  },
+
+  siteStatus: {
+    siteReady: false,
+    equipmentReady: false,
+  },
+}
+];
 
 const DeliverySchedule = () => {
   const [scanModal, setScanModal] = useState(false);
   const [bundleId, setBundleId] = useState("BND-001");
   const [activeTab, setActiveTab] = useState("upcoming");
   const [status, setStatus] = useState("");
+  const tabs = [
+  {
+    id: "upcoming",
+    label: "Upcoming Deliveries",
+    count: deliveries.filter(
+      (d) =>
+        d.status !== "delivered" &&
+        d.status !== "rescheduled"
+    ).length,
+  },
+  {
+    id: "past",
+    label: "Past Deliveries",
+    count: deliveries.filter(
+      (d) => d.status === "delivered"
+    ).length,
+  },
+  {
+    id: "rescheduled",
+    label: "Rescheduled Deliveries",
+    count: deliveries.filter(
+      (d) => d.status === "rescheduled"
+    ).length,
+  },
+];
+  const filteredDeliveries = deliveries.filter((delivery) => {
+  if (activeTab === "past") {
+    return delivery.status === "delivered";
+  }
+
+  if (activeTab === "rescheduled") {
+    return delivery.status === "rescheduled";
+  }
+
+  return (
+    delivery.status !== "delivered" &&
+    delivery.status !== "rescheduled"
+  );
+});
   return (
     <div className="p-5 space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -147,7 +372,9 @@ const DeliverySchedule = () => {
         </div>
       </div>
 
-      <NextDeliveryCard data={nextDeliveryData} />
+      {filteredDeliveries.map((delivery) => (
+        <NextDeliveryCard key={delivery.deliveryId} data={delivery} />
+      ))}
     </div>
   );
 };

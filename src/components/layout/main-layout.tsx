@@ -83,7 +83,7 @@ export function MainLayout() {
         onSubTabClick={handleSubTabChange}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col xl:pb-3 xl:pr-0 xl:pt-0 md:ml-72 lg:ml-76">
+      <div className="flex-1 min-w-0 flex flex-col md:ml-72 lg:ml-76">
         <Header onMenuToggle={toggleSidebar} />
         <main className="flex-1">
           <Outlet />
